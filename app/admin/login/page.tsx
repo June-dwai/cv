@@ -16,7 +16,7 @@ export default async function AdminLoginPage() {
         <p className="section-label">ADMIN</p>
         <h1 className="section-title">소식 작성 로그인</h1>
         <p className="section-copy">
-          관리자 비밀번호를 입력하면 글 작성, 이미지 업로드, 게시 상태 변경을 할 수 있습니다.
+          등록한 기기의 패스키로 본인 확인 후 소식을 관리할 수 있습니다.
         </p>
         <LoginForm />
       </div>
