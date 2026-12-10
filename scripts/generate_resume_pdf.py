@@ -22,7 +22,7 @@ def chunk_lines() -> list[list[tuple[str, int]]]:
         ("Jun-Ho Kang, Ph.D.", TITLE_SIZE),
         ("Process Separation and Industrial AI Specialist", 13),
         ("", BODY_SIZE),
-        ("Email: junhok0629@google.com", BODY_SIZE),
+        ("Email: junhok0629@gmail.com", BODY_SIZE),
         (
             "Google Scholar: https://scholar.google.com/citations?user=im_R1NYAAAAJ&hl=ko",
             BODY_SIZE,

@@ -64,7 +64,7 @@ export default async function ContactPage({ params }: LocalePageProps) {
               <MailIcon />
             </div>
             <p className="section-label">Email</p>
-            <h2 className="mt-3 text-xl">junhok0629@google.com</h2>
+            <h2 className="mt-3 text-xl">junhok0629@gmail.com</h2>
             <p className="mt-3 text-sm text-muted">
               {locale === "ko"
                 ? "가장 빠른 연락 채널입니다."

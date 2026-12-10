@@ -275,10 +275,10 @@ export const siteContent = {
   links: {
     email: {
       label: { ko: "이메일", en: "Email" },
-      href: "mailto:junhok0629@google.com",
+      href: "mailto:junhok0629@gmail.com",
       helper: {
-        ko: "junhok0629@google.com",
-        en: "junhok0629@google.com",
+        ko: "junhok0629@gmail.com",
+        en: "junhok0629@gmail.com",
       },
     } satisfies SiteLink,
     scholar: {
