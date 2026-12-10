@@ -7,6 +7,11 @@ export function proxy(request: NextRequest) {
   if (admin && process.env.VERCEL_ENV === "preview") {
     return new Response("Admin access is disabled on previews.", { status: 403, headers: { "Cache-Control": "no-store" } });
   }
+  if (process.env.VERCEL_ENV === "production" && /^\/admin(?:\/|$)/.test(path)
+      && request.nextUrl.hostname === "www.junhokang.com" && ["GET", "HEAD"].includes(request.method)) {
+    const canonical = new URL(request.nextUrl.pathname, "https://junhokang.com");
+    return NextResponse.redirect(canonical, 307);
+  }
   if (path.startsWith("/api/admin/") && !["GET", "HEAD"].includes(request.method) && !trustedOrigin(request)) {
     return new Response("Forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
   }
