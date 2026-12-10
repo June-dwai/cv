@@ -6,3 +6,12 @@ dist
 coverage
 *.log
 public/images/jun-ho-kang-profile.jpeg
+
+.vercel
+.env*.local
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+!.env.*.template
