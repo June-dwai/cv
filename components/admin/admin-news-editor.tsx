@@ -525,14 +525,14 @@ export function AdminNewsEditor({ post }: AdminNewsEditorProps) {
           <input
             ref={imageInputRef}
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/gif,image/webp,image/avif"
             className="hidden"
             onChange={handleImageChange}
           />
           <input
             ref={videoInputRef}
             type="file"
-            accept="video/*"
+            accept="video/mp4,video/quicktime,video/webm"
             className="hidden"
             onChange={handleVideoChange}
           />

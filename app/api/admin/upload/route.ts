@@ -1,55 +1,25 @@
 import { randomUUID } from "node:crypto";
-
 import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
-
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { inspectMedia } from "@/lib/news/media";
 
 export const runtime = "nodejs";
 
-function sanitizeFileName(name: string) {
-  return name
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}.-]+/gu, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
 export async function POST(request: Request) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await isAdminAuthenticated())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (Number(request.headers.get("content-length")) > 51 * 1024 * 1024) {
+    return NextResponse.json({ error: "파일이 너무 큽니다." }, { status: 413 });
   }
-
-  const formData = await request.formData();
-  const file = formData.get("file");
-
-  if (!(file instanceof File)) {
-    return NextResponse.json({ error: "업로드할 파일이 없습니다." }, { status: 400 });
+  const form = await request.formData().catch(() => null);
+  const file = form?.get("file");
+  if (!(file instanceof File)) return NextResponse.json({ error: "업로드할 파일이 없습니다." }, { status: 400 });
+  if (file.size > (file.type.startsWith("video/") ? 50 : 10) * 1024 * 1024) {
+    return NextResponse.json({ error: "이미지는 10MB, 영상은 50MB까지 업로드할 수 있습니다." }, { status: 413 });
   }
-
-  const isVideo = file.type.startsWith("video/");
-  const maxSize = isVideo ? 50 * 1024 * 1024 : 10 * 1024 * 1024;
-
-  if (file.size > maxSize) {
-    return NextResponse.json(
-      {
-        error: isVideo
-          ? "영상은 50MB 이하만 업로드할 수 있습니다."
-          : "이미지는 10MB 이하만 업로드할 수 있습니다.",
-      },
-      { status: 400 },
-    );
-  }
-
-  const pathname = `news/${new Date().toISOString().slice(0, 10)}/${randomUUID()}-${sanitizeFileName(file.name)}`;
-  const blob = await put(pathname, file, {
-    access: "public",
-    addRandomSuffix: false,
-    contentType: file.type,
-  });
-
-  return NextResponse.json({
-    url: blob.url,
-    pathname: blob.pathname,
-    contentType: file.type,
-  });
+  const media = await inspectMedia(file);
+  if (!media) return NextResponse.json({ error: "지원하는 이미지·영상 형식과 파일 내용이 일치해야 합니다." }, { status: 415 });
+  const pathname = `news/${new Date().toISOString().slice(0, 10)}/${randomUUID()}.${media.extension}`;
+  const blob = await put(pathname, file, { access: "public", addRandomSuffix: false, contentType: media.mime });
+  return NextResponse.json({ url: blob.url, pathname: blob.pathname, contentType: media.mime });
 }

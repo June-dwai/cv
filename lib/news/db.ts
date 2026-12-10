@@ -1,4 +1,4 @@
-import postgres from "postgres";
+import { getSql } from "../database";
 
 import type { Locale } from "@/lib/site";
 import { buildExcerpt, sanitizeNewsHtml } from "@/lib/news/content";
@@ -24,31 +24,7 @@ type NewsPostRow = {
   updated_at: Date | string;
 };
 
-let sqlClient: postgres.Sql | null = null;
 let schemaPromise: Promise<void> | null = null;
-
-function getDatabaseUrl() {
-  return process.env.DATABASE_URL?.trim() || "";
-}
-
-function getSql() {
-  const databaseUrl = getDatabaseUrl();
-
-  if (!databaseUrl) {
-    return null;
-  }
-
-  if (!sqlClient) {
-    sqlClient = postgres(databaseUrl, {
-      max: 1,
-      prepare: false,
-      idle_timeout: 20,
-      connect_timeout: 15,
-    });
-  }
-
-  return sqlClient;
-}
 
 function toIsoString(value: Date | string | null) {
   if (!value) {
@@ -167,7 +143,7 @@ async function generateUniqueSlug(locale: Locale, title: string, excludeId?: str
 }
 
 export function isNewsStorageConfigured() {
-  return Boolean(getDatabaseUrl());
+  return Boolean(getSql());
 }
 
 export function requireNewsStorage() {

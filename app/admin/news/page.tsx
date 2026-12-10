@@ -53,8 +53,7 @@ export default async function AdminNewsIndexPage() {
             `DATABASE_URL`이 아직 설정되지 않았습니다.
           </p>
           <p className="mt-2 text-sm text-muted">
-            `.env.local` 또는 Vercel 환경변수에 `DATABASE_URL`, `SESSION_SECRET`,
-            `ADMIN_PASSWORD`, `BLOB_READ_WRITE_TOKEN`을 넣으면 바로 사용할 수 있습니다.
+            `.env.local` 또는 Vercel 환경변수에 `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`을 넣으면 바로 사용할 수 있습니다.
           </p>
         </div>
       ) : null}
