@@ -41,17 +41,21 @@ export async function POST(request: Request) {
 
     if (body.step === "start") {
       let ticket: string | null = null;
+      let excludeCredentials: { id: string }[] = [];
       if (registration) {
         if (typeof body.ticket !== "string" || !/^[\w-]{43}$/.test(body.ticket)) return await denied();
         ticket = digest(body.ticket);
         const valid = await db`SELECT 1 FROM cv_admin_tickets_v1 WHERE digest = ${ticket} AND expires > NOW()`;
         if (!valid.length) return await denied();
+        // Keep an existing device credential intact when the owner adds another device.
+        const registered = await db<{ id: string }[]>`SELECT id FROM cv_admin_keys_v1`;
+        excludeCredentials = registered.map(({ id }) => ({ id }));
       }
       const options = registration
         ? await generateRegistrationOptions({
             rpName: "Jun-Ho Kang 홈페이지 관리자", rpID, userName: "홈페이지 관리자", userID,
             attestationType: "none", authenticatorSelection: { residentKey: "required", userVerification: "required" },
-            timeout: 120000,
+            timeout: 120000, excludeCredentials,
           })
         : await generateAuthenticationOptions({ rpID, userVerification: "required", timeout: 120000 });
       const binding = token();

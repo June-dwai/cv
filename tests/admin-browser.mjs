@@ -80,6 +80,10 @@ try {
   const [counts] = await db`SELECT (SELECT count(*) FROM cv_admin_keys_v1) AS keys, (SELECT count(*) FROM cv_admin_sessions_v1) AS sessions`;
   assert.equal(Number(counts.keys), 1);
   assert.equal(Number(counts.sessions), 1);
+  const active = (await recovery.context.cookies()).find(c => c.name === "cv_admin_session");
+  await db`UPDATE cv_admin_sessions_v1 SET expires = NOW() - interval '1 second' WHERE digest = ${digest(active.value)}`;
+  await recovery.page.goto(origin + "/admin/news");
+  await recovery.page.waitForURL(origin + "/admin/login");
   console.log("Verified bilingual HTML nonces, anonymous redirect, owner enrollment, login, session expiry, logout revocation and lost-device replacement.");
 } finally {
   await browser?.close();

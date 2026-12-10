@@ -17,7 +17,7 @@
 처음 등록하거나 두 번째 기기를 추가할 때에는 소유자 전용 컴퓨터의 비공개 터미널에서 홈페이지 전용 `DATABASE_URL`을 사용해 다음 명령을 실행하세요. Node.js 24와 이 저장소의 설치된 의존성이 필요합니다.
 
 ```sh
-node --env-file=/private/path/to/.env.local scripts/admin-enroll.mjs
+node scripts/admin-enroll.mjs --env-file /private/path/to/.env.local
 ```
 
 10분 안에 로그인 화면의 **패스키 등록**에서 표시된 일회용 등록권을 입력하고 본인 기기에서 승인하세요. 등록권을 다시 발급하면 먼저 발급한 미사용 등록권은 만료됩니다. 기존 기기를 분실했다면 같은 명령 끝에 `--replace`를 붙이세요. 새 패스키를 성공적으로 등록하는 순간 기존 패스키와 모든 기존 세션이 해지됩니다. 홈페이지 DB 쓰기 권한은 관리자 등록 권한이기도 합니다.
