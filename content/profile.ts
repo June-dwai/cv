@@ -110,12 +110,12 @@ type PageIntro = {
 export const siteContent = {
   siteMeta: {
     title: {
-      ko: "강준호 | 가스 분리정제 전문가",
-      en: "Jun-Ho Kang | Gas Separation and Purification Specialist",
+      ko: "강준호 | 분리정제 전문가",
+      en: "Jun-Ho Kang | Separation and Purification Specialist",
     },
     description: {
-      ko: "공정 시뮬레이션, 가스 분리, 산업 AI 솔루션 개발 경험을 한 곳에 정리한 강준호의 개인 사이트",
-      en: "A bilingual personal site presenting Jun-Ho Kang's work across process simulation, gas separation, and industrial AI.",
+      ko: "공정 시뮬레이션, 분리·정제, 산업 AI 솔루션 개발 경험을 한 곳에 정리한 강준호의 개인 사이트",
+      en: "A bilingual personal site presenting Jun-Ho Kang's work across process simulation, separation and purification, and industrial AI.",
     },
   },
   navigation: [
@@ -132,7 +132,7 @@ export const siteContent = {
         en: "I design systems that combine process rigor with the speed of AI.",
       },
       description: {
-        ko: "가스 분리 및 정제 공정의 동적모사, 흡착 기반 분리 공정 설계, 그리고 제조 현장을 위한 AI 솔루션 개발을 연결해 왔습니다.",
+        ko: "분리 및 정제 공정의 동적모사, 흡착 기반 분리 공정 설계, 그리고 제조 현장을 위한 AI 솔루션 개발을 연결해 왔습니다.",
         en: "My work connects high-fidelity process modeling, adsorption-based separation, and deployable AI systems for industrial operations.",
       },
     } satisfies PageIntro,
@@ -252,8 +252,8 @@ export const siteContent = {
       },
     ] satisfies LocalizedString[],
     headline: {
-      ko: "가스 분리정제 전문가",
-      en: "Gas separation and purification specialist",
+      ko: "분리정제 전문가",
+      en: "Separation and purification specialist",
     },
     subheadline: {
       ko: "PSA 기반 가스 분리 공정, 동적모사, 대리모델, 시계열 예측, 최적화를 연결해 연구와 산업 현장을 잇는 시스템을 만들어 왔습니다.",
@@ -275,10 +275,10 @@ export const siteContent = {
   links: {
     email: {
       label: { ko: "이메일", en: "Email" },
-      href: "mailto:junhok0629@google.com",
+      href: "mailto:junhok0629@gmail.com",
       helper: {
-        ko: "junhok0629@google.com",
-        en: "junhok0629@google.com",
+        ko: "junhok0629@gmail.com",
+        en: "junhok0629@gmail.com",
       },
     } satisfies SiteLink,
     scholar: {

@@ -72,6 +72,26 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
                 </Link>
               );
             })}
+            <a
+              href="https://tasks.junhokang.com"
+              aria-label={locale === "ko" ? "개인 일정으로 이동" : "Go to my tasks"}
+              className="ml-1 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-white/70 px-3 py-2 text-xs font-medium text-muted transition-colors hover:bg-[#edf1f4] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="5" y="10" width="14" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+              {locale === "ko" ? "개인 일정" : "My tasks"}
+            </a>
           </nav>
 
           <div className="hidden md:flex">
