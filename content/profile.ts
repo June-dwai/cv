@@ -301,11 +301,11 @@ export const siteContent = {
   },
   heroStats: [
     {
-      value: "14",
+      value: "16",
       label: { ko: "논문", en: "Publications" },
       detail: {
-        ko: "주저자 3편, 기타저자 11편",
-        en: "3 first-author papers, 11 co-authored papers",
+        ko: "주저자 3편, 기타저자 13편",
+        en: "3 first-author papers, 13 co-authored papers",
       },
     },
     {
@@ -812,6 +812,23 @@ export const siteContent = {
     },
   ] satisfies ProjectEntry[],
   publications: [
+    {
+      title:
+        "Comparative analysis and multi-objective optimization of 4-bed and 8-bed PSA processes for H2/N2 separation from treated NH3 cracking gas",
+      journal: "Fuel, Volume 434, 142835",
+      date: "2027.04",
+      authors:
+        "Chang, J. H., Vo, D. N., Jung, M. Y., Kang, J. H., Kum, J., & Lee, C. H.",
+      href: "https://www.sciencedirect.com/science/article/pii/S0016236126045916",
+    },
+    {
+      title:
+        "Upgrading a Hydrogen-Rich Steelworks Off-Gas After CO2 Capture to Fuel-Cell-Grade Hydrogen Using Layered Four-Bed Pressure Swing Adsorption",
+      journal: "International Journal of Hydrogen Energy, Volume 299, 159065",
+      date: "2027.01.11",
+      authors: "Jung, M. Y., Chang, J. H., Kang, J. H., Jeong, S. R., & Lee, C. H.",
+      href: "https://www.sciencedirect.com/science/article/pii/S0360319926057046",
+    },
     {
       title:
         "Series-bed pressure swing adsorption process with external air purge for fuel cell-grade H2 production via simultaneous NH3 and N2 removal from an NH3-cracked gas",
